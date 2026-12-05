@@ -1,428 +1,506 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>سياسة الخصوصية - Clash of the Box | Privacy Policy</title>
-    <link rel="stylesheet" href="styles.css" onerror="this.remove()"> 
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>السياسات والشروط وحذف الحساب | منصة ولائي - Walai</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Cairo & Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+    <!-- FontAwesome -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <style>
-        :root {
-            --primary-gold: #ffc107;
-            --bg-dark: #1e272e;
-            --text-light: #e0e0e0;
-            --glass-bg: rgba(30, 39, 46, 0.95);
-        }
-
         body {
-            margin: 0;
-            padding-top: 80px;
-            background-color: #090A14;
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-            color: var(--text-light);
-            background-image: url('https://images.unsplash.com/photo-1550745165-9bc0b252726f?q=80&w=2070&auto=format&fit=crop');
-            background-size: cover;
-            background-attachment: fixed;
-            background-position: center;
+            font-family: 'Cairo', sans-serif;
+            background-color: #090d16;
+            color: #f1f5f9;
         }
-
-        body::before {
-            content: '';
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            background: rgba(9, 10, 20, 0.85);
-            z-index: -1;
+        html[lang="en"] body {
+            font-family: 'Inter', sans-serif;
         }
-
-        /* Navbar Styling */
-        .glass-nav {
-            position: fixed;
-            top: 0;
-            width: 100%;
-            height: 70px;
-            background: rgba(0, 0, 0, 0.8);
-            backdrop-filter: blur(10px);
-            border-bottom: 1px solid rgba(255, 193, 7, 0.3);
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            padding: 0 5%;
-            box-sizing: border-box;
-            z-index: 1000;
+        .glass-panel {
+            background: rgba(17, 24, 39, 0.8);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
         }
-
-        .nav-brand .brand-link {
-            text-decoration: none;
-            color: var(--primary-gold);
-            font-size: 1.5em;
-            font-weight: bold;
-            display: flex;
-            align-items: center;
-            gap: 10px;
+        .tab-active {
+            background: linear-gradient(135deg, #2563eb, #4f46e5);
+            color: #ffffff;
+            box-shadow: 0 4px 15px rgba(37, 99, 235, 0.35);
         }
-
-        .lang-btn {
-            background: transparent;
-            border: 1px solid var(--primary-gold);
-            color: var(--primary-gold);
-            padding: 5px 15px;
-            border-radius: 20px;
-            cursor: pointer;
-            transition: all 0.3s;
-            font-weight: bold;
-            display: flex;
-            align-items: center;
-            gap: 5px;
+        .tab-active-danger {
+            background: linear-gradient(135deg, #dc2626, #b91c1c);
+            color: #ffffff;
+            box-shadow: 0 4px 15px rgba(220, 38, 38, 0.35);
         }
-
-        .lang-btn:hover {
-            background: var(--primary-gold);
-            color: #000;
+        .tab-inactive {
+            background: rgba(255, 255, 255, 0.05);
+            color: #94a3b8;
         }
-
-        .nav-controls {
-            display: flex;
-            gap: 10px;
-        }
-
-        /* Content Container */
-        .policy-container {
-            width: 90%;
-            max-width: 1000px;
-            margin: 40px auto;
-            background: var(--glass-bg);
-            border-radius: 20px;
-            border: 1px solid rgba(255, 193, 7, 0.2);
-            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.6);
-            padding: 50px;
-            text-align: right;
-            backdrop-filter: blur(10px);
-        }
-
-        .policy-header {
-            border-bottom: 2px solid rgba(255, 255, 255, 0.1);
-            padding-bottom: 20px;
-            margin-bottom: 30px;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            flex-wrap: wrap;
-            gap: 20px;
-        }
-
-        .policy-title {
-            color: var(--primary-gold);
-            font-size: 2.2em;
-            margin: 0;
-            font-weight: 800;
-        }
-
-        .policy-content h2 {
-            color: var(--primary-gold);
-            margin-top: 40px;
-            margin-bottom: 20px;
-            font-size: 1.4em;
-            background: rgba(255, 193, 7, 0.05);
-            padding: 10px 15px;
-            border-radius: 4px;
-            display: flex;
-            align-items: center;
-        }
-
-        [dir="rtl"] .policy-content h2 {
-            border-right: 4px solid var(--primary-gold);
-        }
-        [dir="ltr"] .policy-content h2 {
-            border-left: 4px solid var(--primary-gold);
-        }
-
-        .policy-content p, .policy-content ul {
-            font-size: 1.1em;
-            line-height: 1.8;
-            margin-bottom: 15px;
-            color: #d1d1d1;
-        }
-
-        .policy-content ul {
-            list-style-type: none;
-            padding: 0;
-        }
-
-        [dir="rtl"] .policy-content li {
-            padding-right: 25px;
-            position: relative;
-        }
-        [dir="rtl"] .policy-content li:before {
-            content: "•";
-            color: var(--primary-gold);
-            position: absolute;
-            right: 0;
-            font-weight: bold;
-            font-size: 1.2em;
-        }
-        [dir="rtl"] .policy-content ul { padding-right: 15px; }
-
-        [dir="ltr"] .policy-content li {
-            padding-left: 25px;
-            position: relative;
-        }
-        [dir="ltr"] .policy-content li:before {
-            content: "•";
-            color: var(--primary-gold);
-            position: absolute;
-            left: 0;
-            font-weight: bold;
-            font-size: 1.2em;
-        }
-        [dir="ltr"] .policy-content ul { padding-left: 15px; }
-
-
-        .highlight-box {
-            background: rgba(255, 193, 7, 0.1);
-            border: 1px dashed rgba(255, 193, 7, 0.5);
-            padding: 20px;
-            border-radius: 10px;
-            margin: 30px 0;
-            color: #fff;
-        }
-
-        .site-footer {
-            text-align: center;
-            padding: 30px;
-            color: #aaa;
-            background: rgba(0,0,0,0.9);
-            margin-top: 50px;
-        }
-
-        .site-footer a {
-            color: var(--primary-gold);
-            text-decoration: none;
-            margin: 0 10px;
-            transition: color 0.3s;
-        }
-
-        .site-footer a:hover {
-            color: #fff;
-            text-decoration: underline;
-        }
-
-        .lang-en { display: none; }
-        .lang-ar { display: block; }
-        
-        html[lang="en"] .lang-en { display: block; }
-        html[lang="en"] .lang-ar { display: none; }
-        html[lang="en"] .policy-container { text-align: left; }
-        html[lang="en"] .policy-header { flex-direction: row-reverse; justify-content: space-between; }
-
-        @media (max-width: 768px) {
-            body { padding-top: 60px; }
-            .policy-container { padding: 15px; width: 92%; margin: 20px auto; border-radius: 15px; }
-            .policy-title { font-size: 1.4em; text-align: center; }
-            .policy-header { flex-direction: column; text-align: center; padding-bottom: 15px; margin-bottom: 20px; }
-            html[lang="en"] .policy-header { flex-direction: column; }
-            .policy-content h2 { font-size: 1.2em; padding: 8px 10px; margin-top: 30px; }
-            .policy-content p, .policy-content ul { font-size: 1em; }
-            .glass-nav { padding: 0 15px; height: 60px; }
-            .nav-brand .brand-link { font-size: 1.1em; }
-            .lang-btn { padding: 4px 10px; font-size: 0.85em; }
-            .highlight-box { padding: 15px; margin: 20px 0; }
+        .tab-inactive:hover {
+            background: rgba(255, 255, 255, 0.1);
+            color: #ffffff;
         }
     </style>
 </head>
-<body>
+<body class="min-h-screen flex flex-col justify-between selection:bg-blue-500 selection:text-white">
 
-    <nav class="glass-nav">
-        <div class="nav-brand">
-            <a href="index.html" class="brand-link">
-                <i class="fas fa-box-open"></i> 
-                <span class="lang-ar">Clash of the Box</span>
-                <span class="lang-en">Clash of the Box</span>
+    <!-- الشريط العلوي -->
+    <header class="sticky top-0 z-50 bg-[#090d16]/90 backdrop-blur-md border-b border-white/10">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 h-20 flex items-center justify-between">
+            <!-- شعار ولائي -->
+            <a href="https://walai.neizad.com/" class="flex items-center gap-3 group">
+                <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-blue-500 to-indigo-600 flex items-center justify-center text-white text-xl shadow-lg shadow-blue-500/20 group-hover:scale-105 transition-transform">
+                    <i class="fas fa-crown"></i>
+                </div>
+                <div>
+                    <span class="text-xl font-extrabold text-white block leading-none" data-i18n="brand_title">ولائي</span>
+                    <span class="text-[11px] text-blue-400 font-semibold tracking-wider uppercase">walai.neizad.com</span>
+                </div>
             </a>
+
+            <!-- أزرار التحكم -->
+            <div class="flex items-center gap-3">
+                <button id="lang-btn" class="px-3.5 py-2 rounded-xl border border-white/15 bg-white/5 hover:bg-blue-500/10 hover:border-blue-500/40 text-xs sm:text-sm font-bold text-blue-400 transition-all flex items-center gap-2 cursor-pointer">
+                    <i class="fas fa-globe"></i>
+                    <span id="lang-label">English</span>
+                </button>
+                <a href="https://walai.neizad.com/" class="px-4 py-2 rounded-xl bg-white/10 hover:bg-white/15 text-xs sm:text-sm font-bold text-white transition-all flex items-center gap-2">
+                    <i class="fas fa-home"></i>
+                    <span data-i18n="back_home">الرئيسية</span>
+                </a>
+            </div>
         </div>
-        <div class="nav-controls">
-            <button onclick="toggleLang()" class="lang-btn">
-                <i class="fas fa-globe"></i> 
-                <span class="lang-ar">English</span>
-                <span class="lang-en">عربي</span>
+    </header>
+
+    <!-- المحتوى الرئيسي -->
+    <main class="flex-grow max-w-5xl w-full mx-auto px-4 sm:px-6 py-10">
+        
+        <!-- أزرار التبديل بين الأقسام الثلاثة -->
+        <div class="flex flex-col sm:flex-row gap-3 mb-8 p-2 rounded-2xl glass-panel">
+            <button id="btn-privacy" onclick="switchTab('privacy')" class="flex-1 py-3.5 px-5 rounded-xl font-bold text-sm sm:text-base transition-all flex items-center justify-center gap-2 cursor-pointer tab-active">
+                <i class="fas fa-user-shield"></i>
+                <span data-i18n="tab_privacy">سياسة الخصوصية</span>
+            </button>
+            <button id="btn-terms" onclick="switchTab('terms')" class="flex-1 py-3.5 px-5 rounded-xl font-bold text-sm sm:text-base transition-all flex items-center justify-center gap-2 cursor-pointer tab-inactive">
+                <i class="fas fa-file-contract"></i>
+                <span data-i18n="tab_terms">شروط الخدمة</span>
+            </button>
+            <button id="btn-delete" onclick="switchTab('delete')" class="flex-1 py-3.5 px-5 rounded-xl font-bold text-sm sm:text-base transition-all flex items-center justify-center gap-2 cursor-pointer tab-inactive">
+                <i class="fas fa-user-times"></i>
+                <span data-i18n="tab_delete">حذف الحساب</span>
             </button>
         </div>
-    </nav>
 
-    <div class="policy-container">
-        <div class="policy-header">
-            <div>
-                <h1 class="policy-title">
-                    <span class="lang-ar">سياسة الخصوصية</span>
-                    <span class="lang-en">Privacy Policy</span>
-                </h1>
-                <p style="color: #aaa; margin-top: 5px;">
-                    <span class="lang-ar">كيف نحمي بياناتك أثناء استمتاعك باللعب</span>
-                    <span class="lang-en">How we protect your data while you enjoy playing</span>
+        <!-- ========================================================= -->
+        <!-- قسم 1: سياسة الخصوصية (Privacy Policy) -->
+        <!-- ========================================================= -->
+        <section id="section-privacy" class="glass-panel rounded-3xl p-6 sm:p-10 space-y-8">
+            <div class="border-b border-white/10 pb-6">
+                <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-blue-500/15 text-blue-400 text-xs font-bold mb-3">
+                    <i class="fas fa-shield-alt"></i>
+                    <span data-i18n="last_updated">آخر تحديث: 2026</span>
+                </div>
+                <h1 class="text-2xl sm:text-4xl font-black text-white mb-3" data-i18n="privacy_heading">سياسة الخصوصية لمنصة ولائي (Walai)</h1>
+                <p class="text-gray-400 text-sm sm:text-base leading-relaxed" data-i18n="privacy_intro">
+                    نحن في منصة "ولائي" (walai.neizad.com) التابعة لمنصة نيزاد نحترم خصوصيتك ونلتزم بحماية بياناتك الشخصية. توضح هذه السياسة كيفية جمع واستخدام وحماية معلوماتك عند استخدامك لموقعنا وتطبيقاتنا.
                 </p>
             </div>
-            <i class="fas fa-gamepad fa-4x" style="color: rgba(255, 193, 7, 0.2);"></i>
-        </div>
 
-        <div class="policy-content">
-            <p>
-                <span class="lang-ar">مرحباً بكم في لعبة "Clash of the Box" (صراع الصناديق). نحن نقدر خصوصيتك ونهدف إلى توفير تجربة لعب آمنة وممتعة. توضح هذه الوثيقة المبسطة كيفية تعاملنا مع البيانات الأساسية لتشغيل اللعبة.</span>
-                <span class="lang-en">Welcome to "Clash of the Box". We value your privacy and aim to provide a safe and fun gaming experience. This simplified document explains how we handle basic data to run the game.</span>
-            </p>
+            <div class="space-y-6 text-gray-300 text-sm sm:text-base leading-relaxed">
+                <div>
+                    <h2 class="text-lg sm:text-xl font-bold text-blue-400 mb-2 flex items-center gap-2">
+                        <span class="w-2 h-2 rounded-full bg-blue-400"></span>
+                        <span data-i18n="p_sec1_title">1. المعلومات التي نقوم بجمعها</span>
+                    </h2>
+                    <p class="mb-2" data-i18n="p_sec1_desc">عند تسجيلك أو استخدامك لخدمات ولائي، قد نقوم بجمع المعلومات التالية:</p>
+                    <ul class="list-disc list-inside space-y-1.5 text-gray-400 ps-2">
+                        <li data-i18n="p_sec1_li1">معلومات الحساب الأساسية: الاسم، البريد الإلكتروني، ورقم الهاتف لتفعيل حسابك وربط نقاط الولاء.</li>
+                        <li data-i18n="p_sec1_li2">بيانات المعاملات والنقاط: سجل النقاط المكتسبة والمستبدلة لدى المتاجر والشركاء المشاركين.</li>
+                        <li data-i18n="p_sec1_li3">البيانات التقنية: نوع المتصفح، عنوان IP، وملفات تعريف الارتباط (Cookies) لتحسين تجربة الاستخدام وحماية الحساب.</li>
+                    </ul>
+                </div>
 
-            <!-- 1. Information Collected -->
-            <div class="lang-ar">
-                <h2>1. المعلومات التي نجمعها</h2>
-                <p>لكي تعمل اللعبة بشكل صحيح ونحفظ تقدمك، نقوم بجمع بيانات بسيطة جداً:</p>
-                <ul>
-                    <li><strong>بيانات الحساب:</strong> اسم المستخدم (الذي تختاره) والبريد الإلكتروني (لتسجيل الدخول وحفظ تقدمك).</li>
-                    <li><strong>بيانات اللعب:</strong> المستوى الذي وصلت إليه، عدد النقاط (Coins) والنجوم (Stars)، وإنجازاتك داخل اللعبة.</li>
-                    <li><strong>البيانات التقنية:</strong> قد نجمع معلومات تلقائية مثل نوع الجهاز، ونظام التشغيل، ورمز الجهاز (Device Token) لإرسال الإشعارات وتحديد أسباب الأعطال (Crash Logs) إن وجدت.</li>
-                </ul>
-            </div>
-            <div class="lang-en">
-                <h2>1. Information We Collect</h2>
-                <p>For the game to work properly and save your progress, we collect very basic data:</p>
-                <ul>
-                    <li><strong>Account Data:</strong> Username (chosen by you) and Email (for login and saving progress).</li>
-                    <li><strong>Gameplay Data:</strong> Your level, Coins, Stars, and in-game achievements.</li>
-                    <li><strong>Technical Data:</strong> We may automatically collect info like device type, OS, and Device Token (for push notifications) and Crash Logs if errors occur.</li>
-                </ul>
-            </div>
+                <div>
+                    <h2 class="text-lg sm:text-xl font-bold text-blue-400 mb-2 flex items-center gap-2">
+                        <span class="w-2 h-2 rounded-full bg-blue-400"></span>
+                        <span data-i18n="p_sec2_title">2. كيف نستخدم معلوماتك</span>
+                    </h2>
+                    <ul class="list-disc list-inside space-y-1.5 text-gray-400 ps-2">
+                        <li data-i18n="p_sec2_li1">إدارة حسابك واحتساب نقاط الولاء والمكافآت بدقة.</li>
+                        <li data-i18n="p_sec2_li2">إرسال إشعارات حول رصيد نقاطك، العروض الحصرية، أو التحديثات الأمنية الهامة.</li>
+                        <li data-i18n="p_sec2_li3">تطوير وتحسين أداء المنصة ومنع أي محاولات احتيال أو استخدام غير مصرح به.</li>
+                    </ul>
+                </div>
 
-            <!-- 2. Usage -->
-            <div class="lang-ar">
-                <h2>2. كيف نستخدم معلوماتك</h2>
-                <p>نحن نستخدم البيانات لغرض واحد وهو تحسين تجربة اللعب الخاصة بك:</p>
-                <ul>
-                    <li>حفظ تقدمك في اللعبة لتتمكن من استكماله عبر أجهزة مختلفة.</li>
-                    <li>عرض اسمك في لوحة المتصدرين (Leaderboards) لمقارنة نتائجك مع اللاعبين الآخرين.</li>
-                    <li>إرسال إشعارات وتنبيهات بخصوص المهام اليومية (Daily Quests) والهدايا.</li>
-                </ul>
-            </div>
-            <div class="lang-en">
-                <h2>2. How We Use Your Information</h2>
-                <p>We use the data for one purpose: to enhance your gaming experience:</p>
-                <ul>
-                    <li>Saving your game progress so you can resume on different devices.</li>
-                    <li>Displaying your name on the Leaderboards to compete with other players.</li>
-                    <li>Sending push notifications regarding Daily Quests and rewards.</li>
-                </ul>
-            </div>
+                <div>
+                    <h2 class="text-lg sm:text-xl font-bold text-blue-400 mb-2 flex items-center gap-2">
+                        <span class="w-2 h-2 rounded-full bg-blue-400"></span>
+                        <span data-i18n="p_sec3_title">3. مشاركة البيانات وحمايتها</span>
+                    </h2>
+                    <p class="text-gray-400" data-i18n="p_sec3_desc">
+                        نحن لا نقوم ببيع أو تأجير بياناتك الشخصية لأي طرف ثالث. تتم مشاركة الحد الأدنى اللازم فقط مع المتاجر الشريكة عند قيامك بعملية مسح أو استبدال للنقاط، وتُحفظ جميع البيانات باستخدام تقنيات تشفير ومعايير أمان حديثة.
+                    </p>
+                </div>
 
-            <!-- 3. Sharing & Ads -->
-            <div class="lang-ar">
-                <h2>3. مشاركة البيانات والإعلانات</h2>
-                <p>نحن لا نبيع بياناتك الشخصية أبداً. اللعبة مجانية، ولذلك قد نستخدم خدمات أطراف ثالثة موثوقة:</p>
-                <ul>
-                    <li><strong>خدمات السحابة (Firebase):</strong> لحفظ حسابك وتقدمك في اللعبة بشكل آمن.</li>
-                    <li><strong>شبكات الإعلانات (Google AdMob):</strong> قد يتم عرض إعلانات داخل اللعبة. تستخدم هذه الشبكات بيانات غير شخصية (مثل معرّف الإعلانات الخاص بجهازك) لتقديم إعلانات تناسبك.</li>
-                </ul>
-                <div class="highlight-box">
-                    <i class="fas fa-shield-alt"></i> <strong>مجانية وآمنة:</strong>
-                    هذه اللعبة لا تحتوي على أي عمليات شراء بأموال حقيقية ولا تطلب أو تخزن أي بيانات بنكية أو بطاقات ائتمانية.
+                <div>
+                    <h2 class="text-lg sm:text-xl font-bold text-blue-400 mb-2 flex items-center gap-2">
+                        <span class="w-2 h-2 rounded-full bg-blue-400"></span>
+                        <span data-i18n="p_sec4_title">4. حقوقك وحذف البيانات</span>
+                    </h2>
+                    <p class="text-gray-400" data-i18n="p_sec4_desc">
+                        يحق لك في أي وقت الوصول إلى بياناتك الشخصية، تعديلها، أو طلب حذف حسابك وجميع البيانات المرتبطة به نهائياً من خلال إعدادات الحساب أو عبر قسم حذف الحساب في هذه الصفحة.
+                    </p>
                 </div>
             </div>
-            <div class="lang-en">
-                <h2>3. Data Sharing & Advertisements</h2>
-                <p>We never sell your personal data. The game is free, so we use trusted third-party services:</p>
-                <ul>
-                    <li><strong>Cloud Services (Firebase):</strong> To securely save your account and game progress.</li>
-                    <li><strong>Ad Networks (Google AdMob):</strong> Ads may be shown in the game. These networks use non-personal data (like device Ad ID) to serve relevant ads.</li>
-                </ul>
-                <div class="highlight-box">
-                    <i class="fas fa-shield-alt"></i> <strong>Free & Secure:</strong>
-                    This game does NOT contain real-money purchases and does not ask for or store any banking or credit card details.
+        </section>
+
+        <!-- ========================================================= -->
+        <!-- قسم 2: شروط الخدمة (Terms of Service) -->
+        <!-- ========================================================= -->
+        <section id="section-terms" class="glass-panel rounded-3xl p-6 sm:p-10 space-y-8 hidden">
+            <div class="border-b border-white/10 pb-6">
+                <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-amber-500/15 text-amber-400 text-xs font-bold mb-3">
+                    <i class="fas fa-gavel"></i>
+                    <span data-i18n="last_updated">آخر تحديث: 2026</span>
+                </div>
+                <h1 class="text-2xl sm:text-4xl font-black text-white mb-3" data-i18n="terms_heading">شروط الخدمة لمنصة ولائي (Walai)</h1>
+                <p class="text-gray-400 text-sm sm:text-base leading-relaxed" data-i18n="terms_intro">
+                    مرحباً بك في منصة ولائي (walai.neizad.com). باستخدامك للموقع أو إنشاء حساب لدينا، فإنك توافق على الالتزام بالشروط والأحكام التالية. يرجى قراءتها بعناية.
+                </p>
+            </div>
+
+            <div class="space-y-6 text-gray-300 text-sm sm:text-base leading-relaxed">
+                <div>
+                    <h2 class="text-lg sm:text-xl font-bold text-amber-400 mb-2 flex items-center gap-2">
+                        <span class="w-2 h-2 rounded-full bg-amber-400"></span>
+                        <span data-i18n="t_sec1_title">1. الأهلية والتسجيل</span>
+                    </h2>
+                    <p class="text-gray-400" data-i18n="t_sec1_desc">
+                        يجب أن تكون المعلومات المقدمة عند إنشاء الحساب صحيحة ودقيقة. أنت مسؤول عن الحفاظ على سرية بيانات الدخول الخاصة بك وعن كافة الأنشطة التي تتم من خلال حسابك.
+                    </p>
+                </div>
+
+                <div>
+                    <h2 class="text-lg sm:text-xl font-bold text-amber-400 mb-2 flex items-center gap-2">
+                        <span class="w-2 h-2 rounded-full bg-amber-400"></span>
+                        <span data-i18n="t_sec2_title">2. نظام النقاط والمكافآت</span>
+                    </h2>
+                    <ul class="list-disc list-inside space-y-1.5 text-gray-400 ps-2">
+                        <li data-i18n="t_sec2_li1">تُكتسب النقاط وفقاً للشروط والأحكام الخاصة بكل متجر أو شريك مسجل في منصة ولائي.</li>
+                        <li data-i18n="t_sec2_li2">النقاط المكتسبة ليس لها قيمة نقدية مباشرة ولا يمكن استبدالها بأموال نقدية، وإنما تُستبدل بالمكافآت والخصومات المتاحة داخل المنصة.</li>
+                        <li data-i18n="t_sec2_li3">تحتفظ إدارة المنصة بالحق في إلغاء أي نقاط ناتجة عن تلاعب تقني أو مخالفات لشروط الاستخدام.</li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h2 class="text-lg sm:text-xl font-bold text-amber-400 mb-2 flex items-center gap-2">
+                        <span class="w-2 h-2 rounded-full bg-amber-400"></span>
+                        <span data-i18n="t_sec3_title">3. الاستخدام المقبول</span>
+                    </h2>
+                    <p class="text-gray-400" data-i18n="t_sec3_desc">
+                        يُحظر استخدام المنصة لأي غرض غير قانوني أو محاولة اختراق الأنظمة أو إنشاء حسابات وهمية بغرض التحايل على نظام النقاط.
+                    </p>
+                </div>
+
+                <div>
+                    <h2 class="text-lg sm:text-xl font-bold text-amber-400 mb-2 flex items-center gap-2">
+                        <span class="w-2 h-2 rounded-full bg-amber-400"></span>
+                        <span data-i18n="t_sec4_title">4. حقوق الملكية الفكرية والتعديلات</span>
+                    </h2>
+                    <p class="text-gray-400" data-i18n="t_sec4_desc">
+                        جميع العلامات التجارية والشعارات والبرمجيات الخاصة بمنصة "ولائي" و"نيزاد" هي ملكية حصرية لنا. نحتفظ بالحق في تحديث هذه الشروط في أي وقت مع إشعار المستخدمين بالتغييرات الجوهرية.
+                    </p>
                 </div>
             </div>
+        </section>
 
-            <!-- 4. Permissions -->
-            <div class="lang-ar">
-                <h2>4. صلاحيات التطبيق (Permissions)</h2>
-                <p>تطلب اللعبة صلاحيات محدودة جداً:</p>
-                <ul>
-                    <li><strong>الإشعارات (Notifications):</strong> لتذكيرك بفتح الصناديق والمكافآت اليومية.</li>
-                    <li><strong>الإنترنت:</strong> للاتصال بالسيرفر وحفظ تقدمك وعرض لوحة المتصدرين.</li>
-                    <li>نحن <strong>لا</strong> نطلب الوصول إلى موقعك الجغرافي الدقيق (GPS) أو جهات الاتصال الخاصة بك.</li>
-                </ul>
-            </div>
-            <div class="lang-en">
-                <h2>4. App Permissions</h2>
-                <p>The game requests very limited permissions:</p>
-                <ul>
-                    <li><strong>Notifications:</strong> To remind you to open boxes and claim daily rewards.</li>
-                    <li><strong>Internet:</strong> To connect to the server, save progress, and show leaderboards.</li>
-                    <li>We do <strong>NOT</strong> request access to your precise location (GPS) or your contacts.</li>
-                </ul>
-            </div>
-
-            <!-- 5. Rights & Deletion -->
-            <div class="lang-ar">
-                <h2>5. حقوقك وحذف الحساب</h2>
-                <p>لديك السيطرة الكاملة على حسابك في اللعبة:</p>
-                <ul>
-                    <li><strong>حذف الحساب:</strong> يمكنك طلب حذف حسابك وجميع بيانات تقدمك في اللعبة نهائياً في أي وقت من خلال إعدادات اللعبة أو عبر مراسلتنا.</li>
-                </ul>
-            </div>
-            <div class="lang-en">
-                <h2>5. Your Rights & Account Deletion</h2>
-                <p>You have full control over your game account:</p>
-                <ul>
-                    <li><strong>Account Deletion:</strong> You can request the permanent deletion of your account and all game progress at any time via in-game settings or by contacting us.</li>
-                </ul>
-            </div>
-
-            <!-- 6. Contact -->
-            <div class="lang-ar">
-                <h2>6. اتصل بنا</h2>
-                <p>إذا كان لديك أي استفسار حول الخصوصية، فريق الدعم هنا للمساعدة:</p>
-                <p>
-                    <i class="fas fa-envelope"></i> البريد الإلكتروني: support@clashofthebox.com
+        <!-- ========================================================= -->
+        <!-- قسم 3: حذف الحساب والبيانات (Account Deletion) -->
+        <!-- ========================================================= -->
+        <section id="section-delete" class="glass-panel rounded-3xl p-6 sm:p-10 space-y-8 hidden border-red-500/20">
+            <div class="border-b border-white/10 pb-6">
+                <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-red-500/15 text-red-400 text-xs font-bold mb-3">
+                    <i class="fas fa-trash-alt"></i>
+                    <span data-i18n="delete_badge">إدارة البيانات والخصوصية</span>
+                </div>
+                <h1 class="text-2xl sm:text-4xl font-black text-white mb-3" data-i18n="delete_heading">طلب حذف الحساب والبيانات في منصة ولائي</h1>
+                <p class="text-gray-400 text-sm sm:text-base leading-relaxed" data-i18n="delete_intro">
+                    نحن نحترم حقك الكامل في التحكم ببياناتك. إذا كنت ترغب في إغلاق حسابك وحذف بياناتك الشخصية نهائياً من منصة ولائي (Walai)، يرجى اتباع إحدى الطرق الموضحة أدناه.
                 </p>
             </div>
-            <div class="lang-en">
-                <h2>6. Contact Us</h2>
-                <p>If you have any questions about privacy, our support team is here to help:</p>
-                <p>
-                    <i class="fas fa-envelope"></i> Email: support@clashofthebox.com
-                </p>
-            </div>
-        </div>
-    </div>
 
-    <footer class="site-footer">
-        <p>
-            <span class="lang-ar">&copy; 2026 جميع الحقوق محفوظة للعبة Clash of the Box</span>
-            <span class="lang-en">&copy; 2026 All Rights Reserved to Clash of the Box</span>
-        </p>
-        <p style="margin-top: 10px;">
-            <a href="privacy.html">
-                <span class="lang-ar">سياسة الخصوصية</span>
-                <span class="lang-en">Privacy Policy</span>
-            </a> 
-            <span class="separator">|</span> 
-            <a href="terms.html">
-                <span class="lang-ar">شروط الخدمة</span>
-                <span class="lang-en">Terms of Service</span>
+            <div class="space-y-6 text-gray-300 text-sm sm:text-base leading-relaxed">
+                
+                <!-- الطريقة الأولى: الحذف المباشر من التطبيق / الموقع -->
+                <div class="p-5 rounded-2xl bg-white/5 border border-white/10">
+                    <h2 class="text-lg sm:text-xl font-bold text-red-400 mb-3 flex items-center gap-2">
+                        <i class="fas fa-mobile-alt"></i>
+                        <span data-i18n="d_sec1_title">الطريقة الأولى: الحذف الفوري من داخل التطبيق أو الموقع</span>
+                    </h2>
+                    <ol class="list-decimal list-inside space-y-2 text-gray-300 ps-2">
+                        <li data-i18n="d_sec1_step1">قم بتسجيل الدخول إلى حسابك في تطبيق أو موقع <strong>ولائي (walai.neizad.com)</strong>.</li>
+                        <li data-i18n="d_sec1_step2">انتقل إلى <strong>إعدادات الحساب (Account Settings)</strong> أو <strong>الملف الشخصي (Profile)</strong>.</li>
+                        <li data-i18n="d_sec1_step3">اختر خيار <strong>"حذف الحساب نهائياً" (Delete Account)</strong> في أسفل الصفحة.</li>
+                        <li data-i18n="d_sec1_step4">أدخل كلمة المرور الخاصة بك لتأكيد الهوية، وسيتم حذف حسابك وبياناتك فوراً.</li>
+                    </ol>
+                </div>
+
+                <!-- الطريقة الثانية: طلب الحذف عبر البريد الإلكتروني (في حال تعذر الدخول) -->
+                <div class="p-5 rounded-2xl bg-white/5 border border-white/10">
+                    <h2 class="text-lg sm:text-xl font-bold text-red-400 mb-3 flex items-center gap-2">
+                        <i class="fas fa-envelope-open-text"></i>
+                        <span data-i18n="d_sec2_title">الطريقة الثانية: إرسال طلب حذف عبر البريد الإلكتروني</span>
+                    </h2>
+                    <p class="text-gray-400 mb-3" data-i18n="d_sec2_desc">
+                        في حال لم تتمكن من الوصول إلى حسابك، يمكنك إرسال طلب حذف مباشر إلى فريق الدعم الفني لدينا عبر البريد الإلكتروني المسجل في حسابك:
+                    </p>
+                    <div class="flex flex-wrap items-center gap-3">
+                        <a href="mailto:info@neizad.com?subject=Account%20Deletion%20Request%20-%20Walai" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-red-600 hover:bg-red-500 text-white font-bold text-sm transition-colors">
+                            <i class="fas fa-paper-plane"></i>
+                            <span data-i18n="d_email_btn">إرسال طلب حذف الحساب (info@neizad.com)</span>
+                        </a>
+                    </div>
+                    <p class="text-xs text-gray-500 mt-3" data-i18n="d_sec2_note">
+                        * يرجى تضمين اسم المستخدم ورقم الهاتف أو البريد الإلكتروني المرتبط بالحساب في الرسالة. تتم معالجة الطلبات خلال مدة أقصاها 7 أيام عمل.
+                    </p>
+                </div>
+
+                <!-- ما البيانات التي يتم حذفها وما يتم الاحتفاظ به -->
+                <div>
+                    <h2 class="text-lg sm:text-xl font-bold text-white mb-2 flex items-center gap-2">
+                        <span class="w-2 h-2 rounded-full bg-red-400"></span>
+                        <span data-i18n="d_sec3_title">البيانات التي يتم حذفها نهائياً</span>
+                    </h2>
+                    <ul class="list-disc list-inside space-y-1.5 text-gray-400 ps-2">
+                        <li data-i18n="d_sec3_li1">جميع بيانات الملف الشخصي (الاسم، البريد الإلكتروني، رقم الهاتف، والموقع الجغرافي).</li>
+                        <li data-i18n="d_sec3_li2">رصيد نقاط الولاء والمكافآت غير المستخدمة (تُلغى نهائياً ولا يمكن استرجاعها بعد الحذف).</li>
+                        <li data-i18n="d_sec3_li3">بيانات الجلسات ورموز الدخول والمفضلة والإشعارات الخاصة بالحساب.</li>
+                    </ul>
+                </div>
+
+                <div class="p-4 rounded-xl bg-amber-500/10 border border-amber-500/25 text-amber-200 text-xs sm:text-sm">
+                    <i class="fas fa-exclamation-triangle me-2 text-amber-400"></i>
+                    <span data-i18n="d_retention_note">
+                        ملاحظة قانونية: قد نحتفظ بسجلات المعاملات المالية أو الفواتير المجهولة الهوية لفترة محدودة فقط إذا كان ذلك مطلوباً بموجب القوانين الضريبية والمحاسبية المعمول بها، دون ربطها بهويتك الشخصية.
+                    </span>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- بطاقة التواصل للاستفسارات القانونية -->
+        <div class="mt-8 glass-panel rounded-2xl p-6 flex flex-col sm:flex-row items-center justify-between gap-4 border border-white/10">
+            <div class="flex items-center gap-3">
+                <div class="w-10 h-10 rounded-full bg-white/5 flex items-center justify-center text-blue-400">
+                    <i class="fas fa-envelope"></i>
+                </div>
+                <div>
+                    <h3 class="text-sm font-bold text-white" data-i18n="contact_title">هل لديك استفسار حول الخصوصية أو الشروط أو حذف الحساب؟</h3>
+                    <p class="text-xs text-gray-400" data-i18n="contact_sub">يسعدنا تواصلك مع فريق الدعم القانوني والتقني لمنصة ولائي</p>
+                </div>
+            </div>
+            <a href="mailto:info@neizad.com" class="px-5 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-500 text-white text-xs sm:text-sm font-bold transition-colors">
+                info@neizad.com
             </a>
-        </p>
+        </div>
+
+    </main>
+
+    <!-- التذييل -->
+    <footer class="border-t border-white/10 bg-[#060910] py-6 px-4 text-center text-xs text-gray-500">
+        <p data-i18n="footer_copy">&copy; 2026 منصة ولائي (Walai) - إحدى منصات نيزاد (Neizad). جميع الحقوق محفوظة.</p>
     </footer>
 
+    <!-- سكربت التبديل الذكي للامتدادات واللغة -->
     <script>
-        function toggleLang() {
-            const html = document.documentElement;
-            const currentLang = html.getAttribute('lang');
+        // 1. إدارة التبويب (Privacy vs Terms vs Delete Account) بناءً على الرابط تلقائياً
+        function switchTab(tabName) {
+            const privacySec = document.getElementById('section-privacy');
+            const termsSec = document.getElementById('section-terms');
+            const deleteSec = document.getElementById('section-delete');
             
-            if (currentLang === 'ar') {
-                html.setAttribute('lang', 'en');
-                html.setAttribute('dir', 'ltr');
+            const btnPrivacy = document.getElementById('btn-privacy');
+            const btnTerms = document.getElementById('btn-terms');
+            const btnDelete = document.getElementById('btn-delete');
+
+            // إخفاء جميع الأقسام
+            privacySec.classList.add('hidden');
+            termsSec.classList.add('hidden');
+            deleteSec.classList.add('hidden');
+
+            // إعادة تعيين أزرار التبويب إلى الحالة غير النشطة
+            [btnPrivacy, btnTerms, btnDelete].forEach(btn => {
+                btn.classList.remove('tab-active', 'tab-active-danger');
+                btn.classList.add('tab-inactive');
+            });
+
+            if (tabName === 'terms') {
+                termsSec.classList.remove('hidden');
+                btnTerms.classList.remove('tab-inactive');
+                btnTerms.classList.add('tab-active');
+            } else if (tabName === 'delete') {
+                deleteSec.classList.remove('hidden');
+                btnDelete.classList.remove('tab-inactive');
+                btnDelete.classList.add('tab-active-danger');
             } else {
-                html.setAttribute('lang', 'ar');
-                html.setAttribute('dir', 'rtl');
+                privacySec.classList.remove('hidden');
+                btnPrivacy.classList.remove('tab-inactive');
+                btnPrivacy.classList.add('tab-active');
             }
         }
+
+        // الكشف التلقائي عن الامتداد عند فتح الصفحة (/terms أو /delete-account أو /privacy)
+        window.addEventListener('DOMContentLoaded', () => {
+            const path = window.location.pathname.toLowerCase();
+            const search = window.location.search.toLowerCase();
+            const hash = window.location.hash.toLowerCase();
+            const fullUrl = path + search + hash;
+
+            if (fullUrl.includes('delete')) {
+                switchTab('delete');
+            } else if (fullUrl.includes('terms')) {
+                switchTab('terms');
+            } else {
+                switchTab('privacy');
+            }
+        });
+
+        // 2. قاموس الترجمة (عربي / إنجليزي)
+        const translations = {
+            ar: {
+                brand_title: "ولائي",
+                back_home: "الرئيسية",
+                tab_privacy: "سياسة الخصوصية",
+                tab_terms: "شروط الخدمة",
+                tab_delete: "حذف الحساب",
+                last_updated: "آخر تحديث: 2026",
+                privacy_heading: "سياسة الخصوصية لمنصة ولائي (Walai)",
+                privacy_intro: "نحن في منصة \"ولائي\" (walai.neizad.com) التابعة لمنصة نيزاد نحترم خصوصيتك ونلتزم بحماية بياناتك الشخصية. توضح هذه السياسة كيفية جمع واستخدام وحماية معلوماتك عند استخدامك لموقعنا وتطبيقاتنا.",
+                p_sec1_title: "1. المعلومات التي نقوم بجمعها",
+                p_sec1_desc: "عند تسجيلك أو استخدامك لخدمات ولائي، قد نقوم بجمع المعلومات التالية:",
+                p_sec1_li1: "معلومات الحساب الأساسية: الاسم، البريد الإلكتروني، ورقم الهاتف لتفعيل حسابك وربط نقاط الولاء.",
+                p_sec1_li2: "بيانات المعاملات والنقاط: سجل النقاط المكتسبة والمستبدلة لدى المتاجر والشركاء المشاركين.",
+                p_sec1_li3: "البيانات التقنية: نوع المتصفح، عنوان IP، وملفات تعريف الارتباط (Cookies) لتحسين تجربة الاستخدام وحماية الحساب.",
+                p_sec2_title: "2. كيف نستخدم معلوماتك",
+                p_sec2_li1: "إدارة حسابك واحتساب نقاط الولاء والمكافآت بدقة.",
+                p_sec2_li2: "إرسال إشعارات حول رصيد نقاطك، العروض الحصرية، أو التحديثات الأمنية الهامة.",
+                p_sec2_li3: "تطوير وتحسين أداء المنصة ومنع أي محاولات احتيال أو استخدام غير مصرح به.",
+                p_sec3_title: "3. مشاركة البيانات وحمايتها",
+                p_sec3_desc: "نحن لا نقوم ببيع أو تأجير بياناتك الشخصية لأي طرف ثالث. تتم مشاركة الحد الأدنى اللازم فقط مع المتاجر الشريكة عند قيامك بعملية مسح أو استبدال للنقاط، وتُحفظ جميع البيانات باستخدام تقنيات تشفير ومعايير أمان حديثة.",
+                p_sec4_title: "4. حقوقك وحذف البيانات",
+                p_sec4_desc: "يحق لك في أي وقت الوصول إلى بياناتك الشخصية، تعديلها، أو طلب حذف حسابك وجميع البيانات المرتبطة به نهائياً من خلال إعدادات الحساب أو عبر قسم حذف الحساب في هذه الصفحة.",
+                terms_heading: "شروط الخدمة لمنصة ولائي (Walai)",
+                terms_intro: "مرحباً بك في منصة ولائي (walai.neizad.com). باستخدامك للموقع أو إنشاء حساب لدينا، فإنك توافق على الالتزام بالشروط والأحكام التالية. يرجى قراءتها بعناية.",
+                t_sec1_title: "1. الأهلية والتسجيل",
+                t_sec1_desc: "يجب أن تكون المعلومات المقدمة عند إنشاء الحساب صحيحة ودقيقة. أنت مسؤول عن الحفاظ على سرية بيانات الدخول الخاصة بك وعن كافة الأنشطة التي تتم من خلال حسابك.",
+                t_sec2_title: "2. نظام النقاط والمكافآت",
+                t_sec2_li1: "تُكتسب النقاط وفقاً للشروط والأحكام الخاصة بكل متجر أو شريك مسجل في منصة ولائي.",
+                t_sec2_li2: "النقاط المكتسبة ليس لها قيمة نقدية مباشرة ولا يمكن استبدالها بأموال نقدية، وإنما تُستبدل بالمكافآت والخصومات المتاحة داخل المنصة.",
+                t_sec2_li3: "تحتفظ إدارة المنصة بالحق في إلغاء أي نقاط ناتجة عن تلاعب تقني أو مخالفات لشروط الاستخدام.",
+                t_sec3_title: "3. الاستخدام المقبول",
+                t_sec3_desc: "يُحظر استخدام المنصة لأي غرض غير قانوني أو محاولة اختراق الأنظمة أو إنشاء حسابات وهمية بغرض التحايل على نظام النقاط.",
+                t_sec4_title: "4. حقوق الملكية الفكرية والتعديلات",
+                t_sec4_desc: "جميع العلامات التجارية والشعارات والبرمجيات الخاصة بمنصة \"ولائي\" و\"نيزاد\" هي ملكية حصرية لنا. نحتفظ بالحق في تحديث هذه الشروط في أي وقت مع إشعار المستخدمين بالتغييرات الجوهرية.",
+                delete_badge: "إدارة البيانات والخصوصية",
+                delete_heading: "طلب حذف الحساب والبيانات في منصة ولائي",
+                delete_intro: "نحن نحترم حقك الكامل في التحكم ببياناتك. إذا كنت ترغب في إغلاق حسابك وحذف بياناتك الشخصية نهائياً من منصة ولائي (Walai)، يرجى اتباع إحدى الطرق الموضحة أدناه.",
+                d_sec1_title: "الطريقة الأولى: الحذف الفوري من داخل التطبيق أو الموقع",
+                d_sec1_step1: "قم بتسجيل الدخول إلى حسابك في تطبيق أو موقع ولائي (walai.neizad.com).",
+                d_sec1_step2: "انتقل إلى إعدادات الحساب (Account Settings) أو الملف الشخصي (Profile).",
+                d_sec1_step3: "اختر خيار \"حذف الحساب نهائياً\" (Delete Account) في أسفل الصفحة.",
+                d_sec1_step4: "أدخل كلمة المرور الخاصة بك لتأكيد الهوية، وسيتم حذف حسابك وبياناتك فوراً.",
+                d_sec2_title: "الطريقة الثانية: إرسال طلب حذف عبر البريد الإلكتروني",
+                d_sec2_desc: "في حال لم تتمكن من الوصول إلى حسابك، يمكنك إرسال طلب حذف مباشر إلى فريق الدعم الفني لدينا عبر البريد الإلكتروني المسجل في حسابك:",
+                d_email_btn: "إرسال طلب حذف الحساب (info@neizad.com)",
+                d_sec2_note: "* يرجى تضمين اسم المستخدم ورقم الهاتف أو البريد الإلكتروني المرتبط بالحساب في الرسالة. تتم معالجة الطلبات خلال مدة أقصاها 7 أيام عمل.",
+                d_sec3_title: "البيانات التي يتم حذفها نهائياً",
+                d_sec3_li1: "جميع بيانات الملف الشخصي (الاسم، البريد الإلكتروني، رقم الهاتف، والموقع الجغرافي).",
+                d_sec3_li2: "رصيد نقاط الولاء والمكافآت غير المستخدمة (تُلغى نهائياً ولا يمكن استرجاعها بعد الحذف).",
+                d_sec3_li3: "بيانات الجلسات ورموز الدخول والمفضلة والإشعارات الخاصة بالحساب.",
+                d_retention_note: "ملاحظة قانونية: قد نحتفظ بسجلات المعاملات المالية أو الفواتير المجهولة الهوية لفترة محدودة فقط إذا كان ذلك مطلوباً بموجب القوانين الضريبية والمحاسبية المعمول بها، دون ربطها بهويتك الشخصية.",
+                contact_title: "هل لديك استفسار حول الخصوصية أو الشروط أو حذف الحساب؟",
+                contact_sub: "يسعدنا تواصلك مع فريق الدعم القانوني والتقني لمنصة ولائي",
+                footer_copy: "© 2026 منصة ولائي (Walai) - إحدى منصات نيزاد (Neizad). جميع الحقوق محفوظة."
+            },
+            en: {
+                brand_title: "Walai",
+                back_home: "Home",
+                tab_privacy: "Privacy Policy",
+                tab_terms: "Terms of Service",
+                tab_delete: "Delete Account",
+                last_updated: "Last Updated: 2026",
+                privacy_heading: "Privacy Policy for Walai Platform",
+                privacy_intro: "At Walai (walai.neizad.com), part of the Neizad ecosystem, we respect your privacy and are committed to protecting your personal data. This policy explains how we collect, use, and safeguard your information.",
+                p_sec1_title: "1. Information We Collect",
+                p_sec1_desc: "When you register or use Walai services, we may collect:",
+                p_sec1_li1: "Basic Account Information: Name, email address, and phone number to activate your account and link loyalty points.",
+                p_sec1_li2: "Transactions & Points Data: History of earned and redeemed points across participating partner stores.",
+                p_sec1_li3: "Technical Data: Browser type, IP address, and cookies to enhance user experience and account security.",
+                p_sec2_title: "2. How We Use Your Information",
+                p_sec2_li1: "Manage your account and accurately calculate loyalty points and rewards.",
+                p_sec2_li2: "Send notifications regarding your points balance, exclusive offers, or critical security updates.",
+                p_sec2_li3: "Improve platform performance and prevent fraud or unauthorized access.",
+                p_sec3_title: "3. Data Sharing & Protection",
+                p_sec3_desc: "We do not sell or rent your personal data to third parties. Only minimal necessary data is shared with partner merchants during point scanning or redemption, protected with modern encryption standards.",
+                p_sec4_title: "4. Your Rights & Data Deletion",
+                p_sec4_desc: "You have the right at any time to access, modify, or request permanent deletion of your account and associated data via account settings or the Delete Account tab on this page.",
+                terms_heading: "Terms of Service for Walai Platform",
+                terms_intro: "Welcome to Walai (walai.neizad.com). By accessing the website or creating an account, you agree to comply with the following terms and conditions.",
+                t_sec1_title: "1. Eligibility & Registration",
+                t_sec1_desc: "Information provided during registration must be accurate. You are responsible for maintaining the confidentiality of your login credentials and all activities under your account.",
+                t_sec2_title: "2. Points & Rewards System",
+                t_sec2_li1: "Points are earned according to the specific terms of each registered partner merchant on Walai.",
+                t_sec2_li2: "Earned points hold no direct cash value and cannot be exchanged for cash; they are redeemable only for available rewards and discounts.",
+                t_sec2_li3: "We reserve the right to revoke any points resulting from technical manipulation or policy violations.",
+                t_sec3_title: "3. Acceptable Use",
+                t_sec3_desc: "You may not use the platform for any unlawful purpose, attempt to breach system security, or create fake accounts to abuse the loyalty system.",
+                t_sec4_title: "4. Intellectual Property & Amendments",
+                t_sec4_desc: "All trademarks, logos, and software belonging to Walai and Neizad are our exclusive property. We reserve the right to update these terms at any time.",
+                delete_badge: "Data & Privacy Management",
+                delete_heading: "Account & Data Deletion Request - Walai",
+                delete_intro: "We respect your right to full control over your personal data. If you wish to close your account and permanently delete your data from Walai, please follow one of the methods below.",
+                d_sec1_title: "Method 1: Instant Deletion via App or Website",
+                d_sec1_step1: "Log in to your account on the Walai app or website (walai.neizad.com).",
+                d_sec1_step2: "Navigate to Account Settings or Profile.",
+                d_sec1_step3: "Select \"Delete Account\" at the bottom of the settings page.",
+                d_sec1_step4: "Enter your current password to confirm your identity, and your account and data will be deleted immediately.",
+                d_sec2_title: "Method 2: Request Deletion via Email",
+                d_sec2_desc: "If you no longer have access to your account, you can send a deletion request from your registered email address to our support team:",
+                d_email_btn: "Send Account Deletion Request (info@neizad.com)",
+                d_sec2_note: "* Please include your username and registered phone number or email. Requests are processed within 7 business days.",
+                d_sec3_title: "Data Permanently Deleted",
+                d_sec3_li1: "All personal profile details (name, email, phone number, and location).",
+                d_sec3_li2: "Unused loyalty points and rewards balance (forfeited permanently upon deletion).",
+                d_sec3_li3: "Active sessions, tokens, favorites, and account notifications.",
+                d_retention_note: "Legal Note: Anonymized transaction or invoice logs may be retained for a limited period strictly if required by applicable tax or accounting laws, without any link to your personal identity.",
+                contact_title: "Have questions about Privacy, Terms, or Account Deletion?",
+                contact_sub: "Feel free to reach out to the Walai legal and technical support team",
+                footer_copy: "© 2026 Walai Platform - A Neizad Platform. All Rights Reserved."
+            }
+        };
+
+        let currentLang = 'ar';
+        const langBtn = document.getElementById('lang-btn');
+        const langLabel = document.getElementById('lang-label');
+
+        langBtn.addEventListener('click', () => {
+            currentLang = currentLang === 'ar' ? 'en' : 'ar';
+            document.documentElement.lang = currentLang;
+            document.documentElement.dir = currentLang === 'ar' ? 'rtl' : 'ltr';
+            langLabel.textContent = currentLang === 'ar' ? 'English' : 'العربية';
+
+            document.querySelectorAll('[data-i18n]').forEach(el => {
+                const key = el.getAttribute('data-i18n');
+                if (translations[currentLang][key]) {
+                    el.textContent = translations[currentLang][key];
+                }
+            });
+        });
     </script>
 </body>
 </html>
